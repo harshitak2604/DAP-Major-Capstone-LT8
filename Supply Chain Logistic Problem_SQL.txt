@@ -1,0 +1,83 @@
+
+-- MAJOR CAPSTONE PROJECT
+-- Supply Chain Logistics Dataset
+
+
+--Create a table name SupplyChain to store all the orders of the company
+CREATE TABLE SupplyChain(
+Order_ID INTEGER PRIMARY KEY,
+Order_Date TEXT,
+Origin_Port TEXT,
+Carrier TEXT,
+TPT INTEGER,
+Service_Level TEXT,
+Ship_Ahead_Day_Count INTEGER,
+Ship_Late_Day_Count INTEGER,
+Customer TEXT,
+Product_ID INTEGER,
+Plant_Code TEXT,
+Destination_Port TEXT,
+Unit_Quantity INTEGER,
+Weight REAL
+);
+
+--Checking the column--
+PRAGMA table_info(SupplyChain);
+
+--Checking that all the orders are loaded (should be 9215)
+SELECT COUNT(*) AS orders_loaded FROM SupplyChain;
+
+-- =========================================
+-- Topic 1: Select, Distinct and Aliases
+-- =========================================
+
+--The logistics head wants to see the full list of orders
+SELECT * FROM SupplyChain;
+
+--The sales team only needs the customer, carrier and units ordered
+SELECT Customer, Carrier, Unit_Quantity FROM SupplyChain;
+
+--The shipping team needs the order id, order date and the ports of every order
+SELECT Order_ID, Order_Date, Origin_Port, Destination_Port FROM SupplyChain;
+
+--Selecting the columns with mathematical operators
+--The warehouse manager wants the weight of one unit for every order
+SELECT Order_ID, Unit_Quantity, Weight,
+Weight/Unit_Quantity AS Weight_per_Unit
+FROM SupplyChain;
+
+--Using the distinct
+--Which carriers does the company use?
+SELECT DISTINCT Carrier FROM SupplyChain;
+--Which service levels are offered?
+SELECT DISTINCT Service_Level FROM SupplyChain;
+--From which ports are the orders shipped?
+SELECT DISTINCT Origin_Port FROM SupplyChain;
+--To which ports are the orders delivered?
+SELECT DISTINCT Destination_Port FROM SupplyChain;
+--Which plants handle the orders?
+SELECT DISTINCT Plant_Code FROM SupplyChain;
+
+--Renaming the variables/aliases
+--The manager needs Customer Name, Shipping Carrier and Units instead of Customer, Carrier and Unit_Quantity
+SELECT Customer AS "Customer Name",
+Carrier AS "Shipping Carrier",
+Unit_Quantity AS "Units"
+FROM SupplyChain;
+
+-- =========================================
+-- Topic 2: WHERE Clause
+-- =========================================
+
+--List all the orders shipped from PORT09
+SELECT * FROM SupplyChain WHERE Origin_Port='PORT09';
+--List all the orders handled by PLANT16
+SELECT * FROM SupplyChain WHERE Plant_Code='PLANT16';
+--List all the orders with CRF service level
+SELECT * FROM SupplyChain WHERE Service_Level='CRF';
+
+--The sales team needs the customer, carrier and units of the orders shipped from PORT09
+SELECT Customer,Carrier,Unit_Quantity
+FROM SupplyChain
+WHERE Origin_Port='PORT09';
+
